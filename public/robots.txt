@@ -1,0 +1,12 @@
+# robots.txt — Wuilfredo Cortez | AI & Automation Developer
+# https://wuil3529-lenny.github.io/
+
+User-agent: *
+Allow: /
+
+# Bloqueo de directorios internos de build
+Disallow: /assets/
+Disallow: /node_modules/
+
+# Sitemap
+Sitemap: https://wuil3529-lenny.github.io/sitemap.xml

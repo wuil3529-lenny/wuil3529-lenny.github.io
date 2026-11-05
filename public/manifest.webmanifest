@@ -1,0 +1,34 @@
+{
+  "name": "Wuilfredo Cortez — AI & Automation Developer",
+  "short_name": "Wuilfredo Cortez",
+  "description": "Portafolio profesional de Wuilfredo Cortez. Especialista en Machine Learning, NLP, Visión Artificial y automatizaciones con n8n + Gemini.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#040407",
+  "theme_color": "#040407",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["portfolio", "developer", "artificial-intelligence", "automation"],
+  "icons": [
+    {
+      "src": "./img/zoro_icon.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./img/zoro_icon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./img/zoro_icon.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,777 +1,111 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Wuilfredo Cortez | AI & Automation Developer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    *{box-sizing:border-box;scroll-behavior:smooth}
-    body{background:#040407;font-family:'Inter',sans-serif;margin:0;color:#fff;overflow-x:hidden}
-    .mono{font-family:'JetBrains Mono',monospace}
-    .gradient-text{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .gradient-text-warm{background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    /* Scrollbar */
-    ::-webkit-scrollbar{width:4px}
-    ::-webkit-scrollbar-track{background:#040407}
-    ::-webkit-scrollbar-thumb{background:linear-gradient(#3b82f6,#8b5cf6);border-radius:4px}
+  <!-- ══════════ SEO PRIMARIO ══════════ -->
+  <title>Wuilfredo Cortez | AI Engineer & Multi-Agent Architect</title>
+  <meta name="description" content="Ingeniero de IA y arquitecto de sistemas multi-agente. Computer Vision con YOLO, NLP con Transformers, RAG con bases vectoriales y flotas de agentes autónomos en producción con LangGraph, FastAPI y Docker." />
+  <meta name="keywords" content="Wuilfredo Cortez, AI Engineer, Machine Learning Engineer, Multi-Agent, LangGraph, RAG, ChromaDB, YOLO, Computer Vision, NLP, Transformers, FastAPI, Docker, Python, n8n, Automatización, Venezuela, Remoto" />
+  <meta name="author" content="Wuilfredo Cortez" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://wuil3529-lenny.github.io/" />
 
-    /* Animations */
-    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-    @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
-    @keyframes pulse-ring{0%{transform:scale(1);opacity:0.6}100%{transform:scale(1.5);opacity:0}}
-    @keyframes slide-in-right{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+  <!-- ══════════ OPEN GRAPH ══════════ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Wuilfredo Cortez — AI Engineer" />
+  <meta property="og:title" content="Wuilfredo Cortez | AI Engineer & Multi-Agent Architect" />
+  <meta property="og:description" content="Del dato crudo al agente autónomo en producción. Computer Vision, NLP, RAG y arquitecturas multi-agente con LangGraph, FastAPI y Docker." />
+  <meta property="og:url" content="https://wuil3529-lenny.github.io/" />
+  <meta property="og:image" content="https://wuil3529-lenny.github.io/img/hero_bg.webp" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="Wuilfredo Cortez — AI Engineer & Multi-Agent Architect" />
+  <meta property="og:locale" content="es_VE" />
 
-    .anim-fadeUp{animation:fadeUp 0.8s ease both}
-    .anim-float{animation:float 5s ease-in-out infinite}
-    .anim-blink{animation:blink 1s step-end infinite}
-    .d1{animation-delay:0.1s}.d2{animation-delay:0.2s}.d3{animation-delay:0.3s}.d4{animation-delay:0.4s}.d5{animation-delay:0.5s}.d6{animation-delay:0.6s}
+  <!-- ══════════ TWITTER CARDS ══════════ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wuilfredo Cortez | AI Engineer & Multi-Agent Architect" />
+  <meta name="twitter:description" content="Computer Vision, NLP, RAG y flotas de agentes autónomos en producción. LangGraph · FastAPI · Docker · Python." />
+  <meta name="twitter:image" content="https://wuil3529-lenny.github.io/img/hero_bg.webp" />
 
-    /* Glass card */
-    .glass{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.06)}
-    .glass-blue{background:rgba(59,130,246,0.05);backdrop-filter:blur(20px);border:1px solid rgba(59,130,246,0.15)}
+  <!-- ══════════ FAVICON / PWA ══════════ -->
+  <link rel="icon" type="image/webp" href="./img/zoro_icon.webp" />
+  <link rel="apple-touch-icon" href="./img/zoro_icon.webp" />
+  <link rel="manifest" href="./manifest.webmanifest" />
 
-    /* Hover card */
-    .hov-card{transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s ease}
-    .hov-card:hover{transform:translateY(-5px);box-shadow:0 25px 50px rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.25)!important}
+  <!-- ══════════ FUENTES ══════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    /* Image overlay */
-    .img-overlay{position:relative;overflow:hidden}
-    .img-overlay::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(4,4,7,0.95) 100%)}
-    .img-overlay img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
-    .img-overlay:hover img{transform:scale(1.05)}
+  <!-- ══════════ PRECARGA DEL HERO (LCP) ══════════ -->
+  <link rel="preload" as="image" href="./img/hero_bg.webp" fetchpriority="high" />
 
-    /* Hero bg */
-    .hero-section{position:relative;min-height:100vh;display:flex;align-items:center}
-    .hero-bg{position:absolute;inset:0;background-image:url('hero_bg.jpg');background-size:cover;background-position:center;opacity:0.18}
-    .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(4,4,7,0.97) 0%,rgba(4,4,7,0.85) 50%,rgba(15,10,30,0.9) 100%)}
-
-    /* Grid lines bg */
-    .grid-bg{background-image:linear-gradient(rgba(59,130,246,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.03) 1px,transparent 1px);background-size:60px 60px}
-
-    /* Nav */
-    .nav-scrolled{background:rgba(4,4,7,0.92)!important;backdrop-filter:blur(24px)!important;border-bottom:1px solid rgba(255,255,255,0.05)!important}
-
-    /* Progress bar */
-    .skill-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
-    .skill-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);transition:width 1.2s ease}
-
-    /* Pulse dot */
-    .pulse-dot{position:relative}
-    .pulse-dot::before{content:'';position:absolute;inset:0;border-radius:50%;background:currentColor;animation:pulse-ring 1.5s ease-out infinite}
-
-    /* Tag */
-    .tag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:0.02em}
-
-    /* Section label */
-    .section-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px}
-
-    /* Timeline line */
-    .tl-line{position:absolute;left:19px;top:44px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(99,102,241,0.5),rgba(139,92,246,0.3),transparent)}
-  </style>
+  <!-- ══════════ JSON-LD: SCHEMA.ORG PERSON ══════════ -->
+  <!-- El correo de contacto NO se declara aquí para no exponerlo en el HTML público.
+       Los canales de contacto visibles son los perfiles sociales (sameAs). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Wuilfredo Cortez",
+    "jobTitle": "AI Engineer & Multi-Agent Architect",
+    "description": "Ingeniero de Inteligencia Artificial especializado en Computer Vision con YOLO, NLP con Transformers, arquitecturas RAG y flotas de agentes autónomos en producción.",
+    "url": "https://wuil3529-lenny.github.io/",
+    "image": "https://wuil3529-lenny.github.io/img/hero_bg.webp",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Los Teques",
+      "addressRegion": "Miranda",
+      "addressCountry": "VE"
+    },
+    "sameAs": [
+      "https://github.com/wuil3529-lenny",
+      "https://www.linkedin.com/in/wuilfredo-cortez-41b57120b/",
+      "https://www.instagram.com/wuil3529/"
+    ],
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "Computer Vision",
+      "YOLO Object Detection",
+      "Natural Language Processing",
+      "Transformers",
+      "Retrieval-Augmented Generation",
+      "Vector Databases",
+      "Multi-Agent Systems",
+      "LangGraph",
+      "FastAPI",
+      "Docker",
+      "Python",
+      "n8n Automation",
+      "MLOps"
+    ],
+    "knowsLanguage": ["es", "en"],
+    "seeks": {
+      "@type": "Demand",
+      "name": "Proyectos freelance y posiciones remotas de IA y automatización"
+    }
+  }
+  </script>
 </head>
-<body class="bg-[#040407]">
-<div id="root"></div>
-
-<script type="text/babel">
-const {useState,useEffect,useRef,useMemo,useCallback} = React;
-
-/* ── SVG ICONS ── */
-const SVG = {
-  brain:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.6 6.5a3 3 0 0 0 .4-1.4M6 5.1A3 3 0 0 0 6.4 6.5M3.5 10.9a4 4 0 0 1 .6-.4M20 10.5a4 4 0 0 1 .6.4M6 18a4 4 0 0 1-2-.5M20 17.5A4 4 0 0 1 18 18"/></svg>,
-  code:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>,
-  cpu:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M20 15h2M2 9h2M20 9h2M9 2v2M9 20v2"/></svg>,
-  eye:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>,
-  database:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>,
-  server:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>,
-  github:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>,
-  linkedin:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>,
-  mail:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
-  mapPin:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>,
-  zap:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>,
-  layers:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>,
-  star:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
-  arrowRight:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>,
-  chevronDown:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m6 9 6 6 6-6"/></svg>,
-  sparkles:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4M19 17v4M3 5h4M17 19h4"/></svg>,
-  terminal:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>,
-  workflow:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>,
-  activity:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>,
-  menu:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>,
-  x:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>,
-  check:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>,
-  globe:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>,
-  instagram:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>,
-  whatsapp:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>,
-  target:(s)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>,
-};
-const Ic = ({n,s=18,cls=""}) => <span className={`inline-flex items-center justify-center flex-shrink-0 ${cls}`} style={{width:s,height:s}}>{SVG[n]?.(s)}</span>;
-
-/* ── RADAR CHART ── */
-const Radar = ({skills,size=280}) => {
-  const cx=size/2,cy=size/2,R=size*0.33,n=skills.length;
-  const pt=(a,r)=>{const rad=(a-90)*Math.PI/180;return{x:cx+r*Math.cos(rad),y:cy+r*Math.sin(rad)}};
-  const angles=skills.map((_,i)=>(360/n)*i);
-  const grids=[1,2,3,4].map(l=>{const r=(R/4)*l;return angles.map((a,i)=>`${i===0?'M':'L'}${pt(a,r).x} ${pt(a,r).y}`).join(' ')+'Z'});
-  const data=skills.map((s,i)=>{const{x,y}=pt(angles[i],(s.v/100)*R);return`${i===0?'M':'L'}${x} ${y}`}).join(' ')+'Z';
-  return(
-    <svg width={size} height={size}>
-      <defs>
-        <radialGradient id="rg" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.4"/>
-          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.08"/>
-        </radialGradient>
-        <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      {grids.map((d,i)=><path key={i} d={d} fill="none" stroke="rgba(99,102,241,0.12)" strokeWidth="1"/>)}
-      {angles.map((a,i)=>{const p=pt(a,R);return<line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="rgba(99,102,241,0.15)" strokeWidth="1"/>})}
-      <path d={data} fill="url(#rg)" stroke="#8b5cf6" strokeWidth="2" strokeLinejoin="round" filter="url(#glow)"/>
-      {skills.map((s,i)=>{const{x,y}=pt(angles[i],(s.v/100)*R);return<circle key={i} cx={x} cy={y} r="4" fill="#8b5cf6" stroke="white" strokeWidth="1.5"/>})}
-      {skills.map((s,i)=>{const p=pt(angles[i],R+28);return(
-        <text key={i} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="middle" fill="#94a3b8" fontSize="10" fontFamily="Inter,sans-serif" fontWeight="600">{s.l}</text>
-      )})}
-    </svg>
-  );
-};
-
-/* ── FLOATING PARTICLES ── */
-const Particles = () => {
-  const pts = useMemo(()=>Array.from({length:20},(_,i)=>({id:i,x:Math.random()*100,y:Math.random()*100,s:Math.random()*2.5+0.5,d:Math.random()*6,dur:Math.random()*8+8,c:i%3===0?'#3b82f6':i%3===1?'#8b5cf6':'#06b6d4'})),[]);
-  return(
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {pts.map(p=>(
-        <div key={p.id} className="absolute rounded-full" style={{left:`${p.x}%`,top:`${p.y}%`,width:p.s,height:p.s,background:p.c,opacity:0.12,animation:`float ${p.dur}s ${p.d}s ease-in-out infinite`}}/>
-      ))}
+<body>
+  <div id="root"></div>
+  <noscript>
+    <div style="padding:2rem;font-family:system-ui;color:#f2f4f5;background:#08090a">
+      <h1>Wuilfredo Cortez — AI Engineer &amp; Multi-Agent Architect</h1>
+      <p>Este portafolio requiere JavaScript. Contáctame por mis redes profesionales:</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/wuilfredo-cortez-41b57120b/" style="color:#c8ff2e">LinkedIn</a></li>
+        <li><a href="https://github.com/wuil3529-lenny" style="color:#c8ff2e">GitHub</a></li>
+        <li><a href="https://wa.me/584128288975" style="color:#c8ff2e">WhatsApp</a></li>
+      </ul>
     </div>
-  );
-};
-
-/* ── NAV ── */
-const Nav = () => {
-  const [sc,setSc] = useState(false);
-  const [open,setOpen] = useState(false);
-  useEffect(()=>{const h=()=>setSc(window.scrollY>50);window.addEventListener('scroll',h);return()=>window.removeEventListener('scroll',h)},[]);
-  const links=['Stack','Proyectos','Laboratorio','Perfil','Contacto'];
-  return(
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${sc?'nav-scrolled':''}`}>
-      <div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-        <a href="#hero" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10">
-            <img src="zoro_icon.jpg" alt="WC" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"/>
-          </div>
-          <div>
-            <div className="text-sm font-bold text-white leading-none">Wuilfredo<span className="text-blue-400">.</span></div>
-            <div className="text-[10px] text-gray-600 mono leading-none mt-0.5">AI Developer</div>
-          </div>
-        </a>
-        <div className="hidden md:flex items-center gap-7">
-          {links.map(l=>(
-            <a key={l} href={`#${l.toLowerCase()}`} className="text-xs font-semibold text-gray-500 hover:text-white transition-colors tracking-wide uppercase">{l}</a>
-          ))}
-        </div>
-        <div className="flex items-center gap-2.5">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=wuil3529@gmail.com" target="_blank" rel="noopener" className="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 text-xs font-semibold hover:bg-blue-600/20 transition-all">
-            <Ic n="mail" s={12}/> Contratar
-          </a>
-          <button onClick={()=>setOpen(o=>!o)} className="md:hidden p-1.5 text-gray-400 hover:text-white">
-            <Ic n={open?'x':'menu'} s={20}/>
-          </button>
-        </div>
-      </div>
-      {open&&(
-        <div className="md:hidden glass border-t border-white/5 px-5 pb-4">
-          {links.map(l=>(
-            <a key={l} href={`#${l.toLowerCase()}`} onClick={()=>setOpen(false)} className="block py-3 text-sm text-gray-400 hover:text-white border-b border-white/5 last:border-0 font-medium">{l}</a>
-          ))}
-        </div>
-      )}
-    </nav>
-  );
-};
-
-/* ── HERO ── */
-const Hero = () => {
-  const [txt,setTxt] = useState('');
-  const words = ['Modelos de ML','Web Scraping IA','Agentes n8n','CNNs & Transformers','Automatizaciones'];
-  const state = useRef({wi:0,ci:0,del:false});
-  useEffect(()=>{
-    const tick=()=>{
-      const {wi,ci,del}=state.current;
-      const w=words[wi];
-      if(!del&&ci<w.length){setTxt(w.slice(0,ci+1));state.current.ci++}
-      else if(!del&&ci===w.length){setTimeout(()=>{state.current.del=true},2000);return}
-      else if(del&&ci>0){setTxt(w.slice(0,ci-1));state.current.ci--}
-      else if(del&&ci===0){state.current.del=false;state.current.wi=(wi+1)%words.length}
-    };
-    const id=setInterval(tick,state.current.del?45:85);
-    return()=>clearInterval(id);
-  },[txt]);
-
-  return(
-    <section id="hero" className="hero-section grid-bg pt-20">
-      <div className="hero-bg"/>
-      <div className="hero-overlay"/>
-
-      {/* Glow orbs */}
-      <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"/>
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-violet-600/8 rounded-full blur-[100px] pointer-events-none"/>
-
-      <div className="relative z-10 max-w-6xl mx-auto px-5 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center py-16">
-          {/* Left */}
-          <div>
-            <div className="anim-fadeUp d1 inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-blue-500/20 text-blue-400 text-xs font-bold mono mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 pulse-dot"/>
-              AI & Automation Developer
-            </div>
-
-            <h1 className="anim-fadeUp d2 font-black leading-none tracking-tight mb-5" style={{fontSize:'clamp(2.8rem,6vw,4.8rem)'}}>
-              <span className="block text-white">Wuilfredo</span>
-              <span className="block gradient-text">Cortez</span>
-            </h1>
-
-            <div className="anim-fadeUp d3 text-lg text-gray-400 mb-3 h-8 flex items-center gap-2">
-              <span className="text-gray-500">Construyendo</span>
-              <span className="text-white font-semibold">{txt}<span className="anim-blink text-blue-400">|</span></span>
-            </div>
-
-            <p className="anim-fadeUp d4 text-gray-400 text-sm leading-relaxed max-w-lg mb-8">
-              Especialista en el ciclo completo de IA: de datos crudos via <span className="text-cyan-400 font-medium">Web Scraping avanzado</span> a arquitecturas <span className="text-violet-400 font-medium">CNN y Transformers</span>, hasta agentes autónomos con <span className="text-blue-400 font-medium">n8n + Gemini</span> en producción real.
-            </p>
-
-            {/* Stats */}
-            <div className="anim-fadeUp d4 flex flex-wrap gap-x-8 gap-y-4 mb-9">
-              {[{v:'97.4%',l:'CNN Accuracy'},{v:'6+',l:'Proyectos IA'},{v:'2 años',l:'Autodidacta'},{v:'35+',l:'Workflows n8n'}].map((s,i)=>(
-                <div key={i}>
-                  <div className="text-2xl font-black gradient-text">{s.v}</div>
-                  <div className="text-xs text-gray-600 font-medium mt-0.5">{s.l}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="anim-fadeUp d5 flex flex-wrap gap-3">
-              <a href="#proyectos" className="flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all hover:shadow-xl hover:shadow-blue-500/25">
-                Ver Proyectos <Ic n="arrowRight" s={14}/>
-              </a>
-              <a href="#contacto" className="flex items-center gap-2 px-6 py-3 rounded-xl glass border border-white/8 text-gray-300 hover:text-white text-sm transition-all hover:border-white/15">
-                <Ic n="mail" s={14}/> Contactar
-              </a>
-              <a href="https://github.com/wuil3529-lenny" target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-3 rounded-xl glass border border-white/8 text-gray-400 hover:text-white text-sm transition-all">
-                <Ic n="github" s={14}/>
-              </a>
-              <a href="https://www.linkedin.com/in/wuilfredo-cortez-41b57120b/" target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-3 rounded-xl glass border border-white/8 text-gray-400 hover:text-white text-sm transition-all">
-                <Ic n="linkedin" s={14}/>
-              </a>
-              <a href="https://www.instagram.com/wuil3529/" target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-3 rounded-xl glass border border-white/8 text-gray-400 hover:text-white text-sm transition-all">
-                <Ic n="instagram" s={14}/>
-              </a>
-            </div>
-
-            <div className="anim-fadeUp d6 flex items-center gap-2 text-gray-600 text-xs mt-6">
-              <Ic n="mapPin" s={12}/> Los Teques, Edo. Miranda, Venezuela
-            </div>
-          </div>
-
-          {/* Right — Hero image card */}
-          <div className="anim-fadeUp d3 hidden lg:block">
-            <div className="relative">
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-blue-500/20 to-violet-500/10 blur-xl"/>
-              <div className="relative rounded-2xl overflow-hidden border border-white/8" style={{height:'420px'}}>
-                <img src="hero_bg.jpg" alt="AI Background" className="w-full h-full object-cover opacity-70"/>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#040407] via-transparent to-transparent"/>
-                {/* Floating badges */}
-                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap gap-2">
-                  {['PyTorch','n8n','Gemini 2.5','Selenium','BERT','Remotion'].map(t=>(
-                    <span key={t} className="px-2.5 py-1 rounded-lg glass text-white text-xs font-semibold border border-white/10">{t}</span>
-                  ))}
-                </div>
-                {/* Top badge */}
-                <div className="absolute top-5 right-5 flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-emerald-500/20 text-emerald-400 text-xs font-bold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"/>
-                  Disponible
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-gray-700 animate-bounce z-10">
-        <Ic n="chevronDown" s={20}/>
-      </div>
-    </section>
-  );
-};
-
-/* ── TECH STACK ── */
-const Stack = () => {
-  const cats = [
-    {ic:'brain',   label:'IA & Deep Learning',    c:'blue',   items:['PyTorch','TensorFlow','Keras','Hugging Face','BERT','GPT-2','mT5']},
-    {ic:'activity',label:'NLP Avanzado',           c:'violet', items:['ABSA','Tokenización','Bahdanau Attention','Word Embeddings','Fine-Tuning']},
-    {ic:'eye',     label:'Visión Artificial',      c:'cyan',   items:['CNNs','Transfer Learning','MobileNetV2','Data Augmentation','Confusion Matrix']},
-    {ic:'code',    label:'Ingeniería Software',    c:'emerald',items:['Python Avanzado','CustomTkinter','Multithreading','subprocess','RegEx']},
-    {ic:'database',label:'Data & Scraping',        c:'orange', items:['Selenium','BeautifulSoup','Infinite Scroll','SQL','Anti-Scraping']},
-    {ic:'server',  label:'Infraestructura',        c:'pink',   items:['n8n','Cloudflare Tunnels','Gemini API','Ollama','Llama 3','Git','Webhooks']},
-  ];
-  const cm = {
-    blue:   {bg:'bg-blue-500/8',   border:'border-blue-500/18',   text:'text-blue-400',   glow:'bg-blue-500/8',   tag:'bg-blue-500/10 text-blue-300 border-blue-500/20'},
-    violet: {bg:'bg-violet-500/8', border:'border-violet-500/18', text:'text-violet-400', glow:'bg-violet-500/8', tag:'bg-violet-500/10 text-violet-300 border-violet-500/20'},
-    cyan:   {bg:'bg-cyan-500/8',   border:'border-cyan-500/18',   text:'text-cyan-400',   glow:'bg-cyan-500/8',   tag:'bg-cyan-500/10 text-cyan-300 border-cyan-500/20'},
-    emerald:{bg:'bg-emerald-500/8',border:'border-emerald-500/18',text:'text-emerald-400',glow:'bg-emerald-500/8',tag:'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'},
-    orange: {bg:'bg-orange-500/8', border:'border-orange-500/18', text:'text-orange-400', glow:'bg-orange-500/8', tag:'bg-orange-500/10 text-orange-300 border-orange-500/20'},
-    pink:   {bg:'bg-pink-500/8',   border:'border-pink-500/18',   text:'text-pink-400',   glow:'bg-pink-500/8',   tag:'bg-pink-500/10 text-pink-300 border-pink-500/20'},
-  };
-  return(
-    <section id="stack" className="py-24 px-5 bg-[#030306]">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-14">
-          <div className="section-label text-blue-400 mono"><Ic n="layers" s={12}/> tech_stack.json</div>
-          <h2 className="text-4xl font-black text-white mb-3">Stack <span className="gradient-text">Tecnológico</span></h2>
-          <p className="text-gray-500 text-sm max-w-md mx-auto">Herramientas dominadas a través de proyectos reales y experimentos documentados</p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {cats.map((cat,i)=>{
-            const c=cm[cat.c];
-            return(
-              <div key={i} className={`hov-card rounded-2xl p-6 border ${c.border} bg-[#070710] relative overflow-hidden group`}>
-                <div className={`absolute -top-8 -right-8 w-32 h-32 ${c.glow} rounded-full blur-3xl opacity-50 group-hover:opacity-90 transition-opacity duration-500`}/>
-                <div className="relative">
-                  <div className={`inline-flex items-center justify-center w-9 h-9 rounded-xl ${c.bg} ${c.text} mb-4 border ${c.border}`}>
-                    <Ic n={cat.ic} s={17}/>
-                  </div>
-                  <h3 className="font-bold text-white text-sm mb-3">{cat.label}</h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {cat.items.map((it,j)=>(
-                      <span key={j} className={`tag border ${c.tag}`}>{it}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ── PROJECTS ── */
-const Projects = () => {
-  const [active,setActive] = useState(0);
-  const projs = [
-    {
-      title:'Zoro — Agente Autónomo', sub:'Agente Multihabilidad con Claude Code', cat:'IA Agéntica', c:'indigo',
-      img:'proj_zoro.jpg', badge:'Este portafolio fue construido por Zoro',
-      desc:'Agente autónomo construido sobre Claude Code + n8n que ejecuta tareas complejas: crea workflows, genera presentaciones .pptx, renderiza videos .mp4 y desarrolla webs completas.',
-      steps:['Claude Code como cerebro: razona, planifica y ejecuta código en tiempo real','n8n como orquestador con 35+ workflows activos y 7 skills especializadas','Motor de presentaciones propio (pptxgenjs) — sin Gamma ni servicios de pago','Motor de video React + Remotion v4 para renders MP4 con música y efectos','Memoria persistente entre sesiones vía archivos .md tipificados'],
-      tech:['Claude Code','n8n','React','Remotion','pptxgenjs','Supabase','Gemini 2.5 Flash'],
-      metrics:[{v:'35+',l:'Workflows'},{v:'7',l:'Skills'},{v:'0.01',l:'Fricción'}],
-      impact:'Un agente que construye software real sin pedir confirmación',
-    },
-    {
-      title:'Agente Telegram Pepito', sub:'Bot IA con Google Workspace + Supabase', cat:'n8n · Producción', c:'emerald',
-      img:'proj_telegram.jpg',
-      desc:'Agente Telegram productivo para cliente con acceso completo a Google Drive y Sheets, memoria de usuario vía Supabase, y 6 tools HTTP orquestadas por Gemini 2.5 Flash.',
-      steps:['Webhook → Code (unwrap Telegram body) → IF foto → normalización → AI Agent','6 tools HTTP: buscar Drive, seleccionar archivo, leer/escribir/editar celdas','Supabase persiste archivo activo por chat_id — estado por usuario','Cloudflare Tunnel para webhooks seguros sin abrir puertos del router'],
-      tech:['n8n','Gemini 2.5 Flash','Telegram API','Google Drive','Google Sheets','Supabase','Cloudflare'],
-      metrics:[{v:'17',l:'Nodos n8n'},{v:'6',l:'Tools HTTP'},{v:'24/7',l:'Productivo'}],
-      impact:'El cliente gestiona todo su Google Workspace desde Telegram en lenguaje natural',
-    },
-    {
-      title:'Zoro Analytics IA', sub:'Auditoría de Mercado E-commerce', cat:'ABSA · NLP', c:'blue',
-      img:'proj_analytics.jpg',
-      desc:'Herramienta modular para auditar reputación de productos en tiempo real, extrayendo datos de Mercado Libre y Amazon con análisis de sentimiento por aspecto.',
-      steps:['Arquitectura modular Python con separación de responsabilidades clara','Selenium + lógica Infinite Scroll → muestras de 60+ reseñas por producto','Motor ABSA clasifica sentimientos: Precio, Calidad, Envío, Atención','Dashboard ejecutivo CustomTkinter con gráficos de dona e histogramas'],
-      tech:['Selenium','BeautifulSoup','ABSA','mT5','CustomTkinter','Python','RegEx','SQL'],
-      metrics:[{v:'60+',l:'Reseñas/run'},{v:'2',l:'Plataformas'},{v:'5+',l:'Aspectos'}],
-      impact:'Miles de opiniones → decisiones de negocio accionables en minutos',
-    },
-    {
-      title:'Zoro IDE', sub:'Entorno Asistido 100% Local', cat:'Privacy · Offline', c:'violet',
-      img:'proj_ide.jpg',
-      desc:'IDE que integra chat IA estilo Messenger con editor de código funcional, operando offline con Llama 3 para garantizar privacidad total del código.',
-      steps:['Llama 3 vía Ollama — sin API externa, 100% offline','Multithreading: generación de código no bloquea la GUI','subprocess embebido ejecuta scripts en terminal integrada','Editor con numeración de líneas, syntax highlighting, auto-indent'],
-      tech:['Python','Ollama','Llama 3','CustomTkinter','Multithreading','subprocess'],
-      metrics:[{v:'100%',l:'Privacidad'},{v:'0ms',l:'Latencia red'},{v:'Llama 3',l:'Modelo'}],
-      impact:'Ecosistema de programación asistida con privacidad total y funcionamiento offline',
-    },
-    {
-      title:'Motor de Contenido', sub:'Presentaciones .pptx + Videos .mp4', cat:'Generación · Media', c:'orange',
-      img:'proj_n8n.jpg',
-      desc:'Dos motores propios: gamma_presentation.js para .pptx profesionales con 10 layouts, y Remotion + React para videos MP4 con animaciones, música y efectos dinámicos.',
-      steps:['gamma_presentation.js sobre pptxgenjs — 10 layouts, 6 temas oscuros','Remotion v4 + React + TailwindCSS — componentes de video registrados en Root.tsx','Generador de música WAV propio (generate-music.js) en cada video','Partículas, hex-grids, glows, animaciones spring interpoladas'],
-      tech:['pptxgenjs','React','Remotion v4','TailwindCSS','Node.js','JavaScript'],
-      metrics:[{v:'10',l:'Layouts .pptx'},{v:'6',l:'Temas'},{v:'MP4',l:'Output'}],
-      impact:'Presentaciones y videos profesionales generados por IA sin servicios de pago',
-    },
-    {
-      title:'Laboratorio de Modelos', sub:'De CNN a Transformers', cat:'Research · ML', c:'pink',
-      img:'proj_ml.jpg',
-      desc:'Experimentos documentados sobre arquitecturas de IA: CNN, Transfer Learning, Seq2Seq con atención de Bahdanau y Fine-Tuning de BERT en español.',
-      steps:['CNN local vs MobileNetV2 Transfer Learning → 97.4% accuracy','Seq2Seq + Atención de Bahdanau → attention heatmaps interpretables','Fine-Tuning BERT para detección de sarcasmo y ambigüedad lingüística','Curvas de Loss/Accuracy, matrices de confusión, activation maps'],
-      tech:['PyTorch','TensorFlow','BERT','MobileNetV2','Bahdanau','Hugging Face'],
-      metrics:[{v:'97.4%',l:'CNN Accuracy'},{v:'4+',l:'Arquitecturas'},{v:'BERT',l:'NLU'}],
-      impact:'Dominio del ciclo completo: de imágenes a comprensión del lenguaje',
-    },
-  ];
-  const cm = {
-    indigo: {text:'text-indigo-300',border:'border-indigo-500/25',bg:'bg-indigo-500/8',dot:'bg-indigo-500',tab:'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'},
-    blue:   {text:'text-blue-400',  border:'border-blue-500/22',  bg:'bg-blue-500/8',  dot:'bg-blue-500',  tab:'bg-blue-500/15 text-blue-300 border-blue-500/28'},
-    violet: {text:'text-violet-400',border:'border-violet-500/22',bg:'bg-violet-500/8',dot:'bg-violet-500',tab:'bg-violet-500/15 text-violet-300 border-violet-500/28'},
-    emerald:{text:'text-emerald-400',border:'border-emerald-500/22',bg:'bg-emerald-500/8',dot:'bg-emerald-500',tab:'bg-emerald-500/15 text-emerald-300 border-emerald-500/28'},
-    orange: {text:'text-orange-400',border:'border-orange-500/22',bg:'bg-orange-500/8',dot:'bg-orange-500',tab:'bg-orange-500/15 text-orange-300 border-orange-500/28'},
-    pink:   {text:'text-pink-400',  border:'border-pink-500/22',  bg:'bg-pink-500/8',  dot:'bg-pink-500',  tab:'bg-pink-500/15 text-pink-300 border-pink-500/28'},
-  };
-  const p=projs[active]; const c=cm[p.c];
-  return(
-    <section id="proyectos" className="py-24 px-5">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <div className="section-label text-violet-400 mono"><Ic n="target" s={12}/> projects/</div>
-          <h2 className="text-4xl font-black text-white mb-3">Proyectos <span className="gradient-text">Destacados</span></h2>
-        </div>
-
-        {/* Tab selector */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {projs.map((pr,i)=>{
-            const cc=cm[pr.c];
-            return(
-              <button key={i} onClick={()=>setActive(i)} className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${active===i?cc.tab:'text-gray-600 border-white/6 hover:text-gray-300 hover:border-white/12'}`}>
-                {pr.title}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Project card */}
-        <div className={`rounded-2xl border ${c.border} bg-[#070710] overflow-hidden shadow-2xl`} key={active}>
-          <div className="grid lg:grid-cols-5">
-            {/* Image panel (2/5) */}
-            <div className="lg:col-span-2 relative" style={{minHeight:'320px'}}>
-              <img src={p.img} alt={p.title} className="absolute inset-0 w-full h-full object-cover opacity-60"/>
-              <div className={`absolute inset-0 bg-gradient-to-br from-[#070710]/80 via-transparent to-[#070710]/60`}/>
-              <div className="absolute inset-0 p-6 flex flex-col justify-between">
-                <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg ${c.bg} ${c.text} text-xs font-bold border ${c.border} self-start mono`}>
-                  {p.cat}
-                </div>
-                <div>
-                  {p.badge&&<div className={`mb-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs font-semibold`}>
-                    <Ic n="sparkles" s={11} cls="text-yellow-400"/> {p.badge}
-                  </div>}
-                  <div className="grid grid-cols-3 gap-2">
-                    {p.metrics.map((m,i)=>(
-                      <div key={i} className={`rounded-xl p-2.5 ${c.bg} border ${c.border} text-center`}>
-                        <div className={`text-base font-black ${c.text} mono`}>{m.v}</div>
-                        <div className="text-gray-500 text-[10px] mt-0.5">{m.l}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Content panel (3/5) */}
-            <div className="lg:col-span-3 p-7 flex flex-col">
-              <div className="mb-5">
-                <h3 className="text-xl font-bold text-white mb-1">{p.title}</h3>
-                <p className={`text-sm ${c.text} font-semibold mb-3`}>{p.sub}</p>
-                <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
-              </div>
-
-              {/* Steps */}
-              <div className="flex-1 space-y-2.5 mb-5">
-                {p.steps.map((s,i)=>(
-                  <div key={i} className="flex items-start gap-3">
-                    <div className={`w-5 h-5 rounded-full ${c.dot} flex items-center justify-center flex-shrink-0 mt-0.5`}>
-                      <span className="text-white text-[10px] font-black">{i+1}</span>
-                    </div>
-                    <p className="text-gray-300 text-sm leading-relaxed">{s}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Tech tags */}
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {p.tech.map((t,i)=>(
-                  <span key={i} className={`tag border ${c.bg} ${c.text} ${c.border}`}>{t}</span>
-                ))}
-              </div>
-
-              {/* Impact */}
-              <div className={`rounded-xl p-3.5 ${c.bg} border ${c.border} flex items-start gap-2`}>
-                <Ic n="zap" s={13} cls={`${c.text} mt-0.5`}/>
-                <p className="text-gray-300 text-xs leading-relaxed">{p.impact}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ── LAB ── */
-const Lab = () => {
-  const milestones = [
-    {title:'CNN Local vs Transfer Learning',result:'97.4% Accuracy',c:'blue',img:'proj_ml.jpg',
-      desc:'Comparativa CNN desde cero vs MobileNetV2 con Transfer Learning. Curvas de loss/accuracy y matrices de confusión documentadas.',
-      tags:['PyTorch','MobileNetV2','Data Augmentation','CNN']},
-    {title:'Seq2Seq + Atención de Bahdanau',result:'Fidelidad NLP↑',c:'violet',img:'proj_ml.jpg',
-      desc:'Mecanismo de atención de Bahdanau sobre Seq2Seq para resúmenes de texto. Attention heatmaps para interpretabilidad del modelo.',
-      tags:['TensorFlow','Bahdanau','RNN','Seq2Seq']},
-    {title:'Fine-Tuning BERT en Español',result:'NLU Especializado',c:'pink',img:'proj_ml.jpg',
-      desc:'Adaptación de BERT para sarcasmo y ambigüedad lingüística en español con pipeline Hugging Face completo.',
-      tags:['BERT','Hugging Face','Fine-Tuning','NLP ES']},
-    {title:'ABSA Engine Producción',result:'En Producción',c:'emerald',img:'proj_analytics.jpg',
-      desc:'Motor Aspect-Based Sentiment Analysis produccionizado en Zoro Analytics con dashboards automatizados.',
-      tags:['ABSA','mT5','Python','CustomTkinter']},
-  ];
-  const cm={
-    blue:   {text:'text-blue-400',bg:'bg-blue-500/8',border:'border-blue-500/20',dot:'border-2 border-blue-500 bg-blue-500/15'},
-    violet: {text:'text-violet-400',bg:'bg-violet-500/8',border:'border-violet-500/20',dot:'border-2 border-violet-500 bg-violet-500/15'},
-    pink:   {text:'text-pink-400',bg:'bg-pink-500/8',border:'border-pink-500/20',dot:'border-2 border-pink-500 bg-pink-500/15'},
-    emerald:{text:'text-emerald-400',bg:'bg-emerald-500/8',border:'border-emerald-500/20',dot:'border-2 border-emerald-500 bg-emerald-500/15'},
-  };
-  const radar=[{l:'Deep Learning',v:88},{l:'NLP',v:85},{l:'Visión IA',v:80},{l:'Scraping',v:92},{l:'Infra',v:78},{l:'Python',v:90}];
-  return(
-    <section id="laboratorio" className="py-24 px-5 bg-[#030306]">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-14">
-          <div className="section-label text-pink-400 mono"><Ic n="cpu" s={12}/> experiments/</div>
-          <h2 className="text-4xl font-black text-white mb-3">Laboratorio de <span className="gradient-text">Modelos</span></h2>
-          <p className="text-gray-500 text-sm max-w-md mx-auto">Hitos documentados en el dominio de arquitecturas de IA</p>
-        </div>
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
-          {/* Timeline */}
-          <div className="lg:col-span-2 relative">
-            <div className="tl-line hidden sm:block"/>
-            <div className="space-y-4">
-              {milestones.map((m,i)=>{
-                const c=cm[m.c];
-                return(
-                  <div key={i} className="relative flex gap-5">
-                    <div className={`w-10 h-10 rounded-full ${c.dot} flex-shrink-0 flex items-center justify-center z-10`}>
-                      <span className={`text-xs font-black ${c.text}`}>{i+1}</span>
-                    </div>
-                    <div className={`flex-1 hov-card rounded-xl overflow-hidden border ${c.border} bg-[#070710]`}>
-                      <div className="flex gap-0">
-                        <div className="w-20 flex-shrink-0 img-overlay" style={{height:'90px'}}>
-                          <img src={m.img} alt={m.title}/>
-                        </div>
-                        <div className="flex-1 p-4">
-                          <div className="flex items-start justify-between gap-2 mb-1.5">
-                            <h3 className="font-bold text-white text-sm leading-tight">{m.title}</h3>
-                            <span className={`text-xs font-black ${c.text} mono whitespace-nowrap`}>{m.result}</span>
-                          </div>
-                          <p className="text-gray-500 text-xs mb-2 leading-relaxed">{m.desc}</p>
-                          <div className="flex flex-wrap gap-1">
-                            {m.tags.map((t,j)=><span key={j} className={`tag border ${c.bg} ${c.text} ${c.border}`}>{t}</span>)}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          {/* Radar */}
-          <div className="rounded-2xl p-6 bg-[#070710] border border-white/5 flex flex-col items-center">
-            <h3 className="text-white font-bold text-sm mb-0.5 text-center">Perfil de Habilidades</h3>
-            <p className="text-gray-600 text-xs text-center mb-4">Dominio técnico</p>
-            <Radar skills={radar} size={260}/>
-            <div className="mt-4 w-full space-y-2.5">
-              {radar.map((s,i)=>(
-                <div key={i} className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0"/>
-                  <span className="text-gray-400 text-xs w-24 flex-shrink-0">{s.l}</span>
-                  <div className="flex-1 skill-bar">
-                    <div className="skill-bar-fill" style={{width:`${s.v}%`}}/>
-                  </div>
-                  <span className="text-violet-400 text-xs mono font-bold w-7 text-right">{s.v}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ── PROFILE ── */
-const Profile = () => {
-  const items = [
-    {ic:'star',   title:'2 Años Autodidacta Intensivo',  desc:'Formación paralela al bachillerato equivalente a un programa universitario en ML/IA, con proyectos funcionales en producción.'},
-    {ic:'target', title:'Troubleshooting Senior',         desc:'Resolución documentada de problemas críticos: concurrencia, anti-scraping, despliegue de túneles y errores de dependencias.'},
-    {ic:'layers', title:'Full-Cycle AI Developer',        desc:'Dominio del ciclo completo: datos → arquitectura → entrenamiento → evaluación → despliegue → automatización.'},
-    {ic:'zap',    title:'Infraestructura Real',            desc:'Cloudflare Tunnels, n8n orquestador y agentes con memoria conversacional funcionando en producción 24/7.'},
-  ];
-  return(
-    <section id="perfil" className="py-24 px-5">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-14">
-          <div className="section-label text-emerald-400 mono"><Ic n="globe" s={12}/> about.md</div>
-          <h2 className="text-4xl font-black text-white mb-3">Perfil & <span className="gradient-text">Trayectoria</span></h2>
-        </div>
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
-          <div>
-            {/* Profile card */}
-            <div className="rounded-2xl bg-[#070710] border border-white/6 overflow-hidden mb-4">
-              <div className="relative h-36">
-                <img src="hero_bg.jpg" alt="" className="w-full h-full object-cover opacity-20"/>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#070710]"/>
-              </div>
-              <div className="px-6 pb-6 -mt-8 relative">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#070710] mb-4">
-                  <img src="zoro_icon.jpg" alt="WC" className="w-full h-full object-cover"/>
-                </div>
-                <h3 className="text-white font-bold text-xl mb-0.5">Wuilfredo Cortez</h3>
-                <p className="text-blue-400 text-sm font-semibold mb-2">AI & Automation Developer</p>
-                <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                  Desarrollador de IA con <span className="text-blue-400 font-semibold">2 años de trayectoria autodidacta</span>.
-                  Especialista en el ciclo completo de ML y automatizaciones con agentes de IA en producción real.
-                </p>
-                <div className="flex items-center gap-1.5 text-gray-600 text-xs">
-                  <Ic n="mapPin" s={12}/> Los Teques, Edo. Miranda, Venezuela
-                </div>
-              </div>
-            </div>
-            {/* Info grid */}
-            <div className="grid grid-cols-2 gap-3">
-              {[{l:'Disponibilidad',v:'Inmediata',c:'text-emerald-400'},{l:'Modalidad',v:'Remote / Freelance',c:'text-blue-400'},{l:'Especialidad',v:'AI + Automation',c:'text-violet-400'},{l:'Idioma',v:'Español nativo',c:'text-orange-400'}].map((item,i)=>(
-                <div key={i} className="rounded-xl p-4 bg-[#070710] border border-white/5">
-                  <p className="text-gray-600 text-xs mb-1">{item.l}</p>
-                  <p className={`font-bold text-sm ${item.c}`}>{item.v}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {items.map((item,i)=>(
-              <div key={i} className="hov-card flex items-start gap-4 p-5 rounded-xl bg-[#070710] border border-white/5 hover:border-blue-500/18">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600/12 to-violet-600/12 border border-blue-500/15 flex items-center justify-center flex-shrink-0">
-                  <Ic n={item.ic} s={17} cls="text-blue-400"/>
-                </div>
-                <div>
-                  <h4 className="text-white font-bold text-sm mb-1">{item.title}</h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ── CONTACT ── */
-const Contact = () => (
-  <section id="contacto" className="py-24 px-5 bg-[#030306]">
-    <div className="max-w-4xl mx-auto">
-      <div className="text-center mb-14">
-        <div className="section-label text-blue-400 mono"><Ic n="mail" s={12}/> contact.init()</div>
-        <h2 className="text-4xl font-black text-white mb-4">
-          ¿Tienes un proyecto de <span className="gradient-text">IA o Automatización</span>?
-        </h2>
-        <p className="text-gray-400 text-sm max-w-lg mx-auto leading-relaxed">
-          Disponible para proyectos freelance. Construyo desde modelos ML hasta bots de Telegram en producción.
-        </p>
-      </div>
-
-      {/* Hero CTA banner */}
-      <div className="relative rounded-2xl overflow-hidden mb-8">
-        <img src="hero_bg.jpg" alt="" className="absolute inset-0 w-full h-full object-cover opacity-15"/>
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/15 to-violet-600/10"/>
-        <div className="relative p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h3 className="text-xl font-black text-white mb-2">Hablemos de tu proyecto</h3>
-            <div className="flex items-center gap-2 text-sm text-gray-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"/>
-              <span className="text-emerald-400 font-semibold">Disponible ahora</span>
-              <span>· Los Teques, Venezuela</span>
-            </div>
-          </div>
-          <div className="flex gap-3 flex-shrink-0">
-            <a href="https://www.linkedin.com/in/wuilfredo-cortez-41b57120b/" target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-2.5 rounded-xl glass border border-white/10 text-white text-sm font-semibold hover:border-blue-500/30 transition-all">
-              <Ic n="linkedin" s={15}/> LinkedIn
-            </a>
-            <a href="https://github.com/wuil3529-lenny" target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-2.5 rounded-xl glass border border-white/10 text-white text-sm font-semibold hover:border-violet-500/30 transition-all">
-              <Ic n="github" s={15}/> GitHub
-            </a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=wuil3529@gmail.com" target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-2.5 rounded-xl glass border border-white/10 text-white text-sm font-semibold hover:border-emerald-500/30 transition-all">
-              <Ic n="mail" s={15}/> Email
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Contact links */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        {[
-          {ic:'linkedin',  label:'LinkedIn',  href:'https://www.linkedin.com/in/wuilfredo-cortez-41b57120b/', c:'text-blue-400',   border:'border-blue-500/20'},
-          {ic:'github',    label:'GitHub',    href:'https://github.com/wuil3529-lenny',                        c:'text-violet-400', border:'border-violet-500/20'},
-          {ic:'instagram', label:'Instagram', href:'https://www.instagram.com/wuil3529/',                      c:'text-pink-400',   border:'border-pink-500/20'},
-          {ic:'whatsapp',  label:'WhatsApp',  href:'https://wa.me/584128288975',                               c:'text-emerald-400',border:'border-emerald-500/20'},
-        ].map((item,i)=>(
-          <a key={i} href={item.href} target="_blank" rel="noopener"
-            className={`hov-card flex flex-col items-center gap-2 p-4 rounded-xl bg-[#070710] border ${item.border} hover:bg-white/3 transition-all text-center`}>
-            <Ic n={item.ic} s={22} cls={item.c}/>
-            <span className="text-gray-400 text-xs font-semibold">{item.label}</span>
-          </a>
-        ))}
-      </div>
-
-      {/* Services grid */}
-      <div className="grid sm:grid-cols-2 gap-3">
-        {['Desarrollo de modelos ML/DL personalizados','Web Scraping avanzado y extracción de datos','Automatizaciones con n8n y agentes de IA','Análisis de sentimiento (ABSA) para productos','Integración de LLMs en aplicaciones reales','Soluciones Python con interfaz gráfica GUI'].map((item,i)=>(
-          <div key={i} className="flex items-center gap-3 p-3.5 rounded-xl bg-[#070710] border border-white/5 hover:border-blue-500/15 transition-colors">
-            <div className="w-6 h-6 rounded-lg bg-blue-500/12 border border-blue-500/18 flex items-center justify-center flex-shrink-0">
-              <Ic n="check" s={12} cls="text-blue-400"/>
-            </div>
-            <span className="text-gray-300 text-sm font-medium">{item}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Footer */}
-    <div className="mt-16 pt-8 border-t border-white/4 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p className="text-gray-700 text-xs mono">© 2025 · Wuilfredo Cortez · AI & Automation Developer</p>
-      <p className="text-gray-700 text-xs flex items-center gap-1.5">
-        Construido con <Ic n="sparkles" s={11} cls="text-yellow-500/60"/> Zoro Agent · Claude Code + Gemini
-      </p>
-    </div>
-  </section>
-);
-
-/* ── APP ── */
-const App = () => (
-  <>
-    <Particles/>
-    <Nav/>
-    <main className="relative z-10">
-      <Hero/>
-      <Stack/>
-      <Projects/>
-      <Lab/>
-      <Profile/>
-      <Contact/>
-    </main>
-  </>
-);
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
-</script>
+  </noscript>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
